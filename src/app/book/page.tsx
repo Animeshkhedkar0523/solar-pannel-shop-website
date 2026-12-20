@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { CheckCircle2, Phone, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
+import { BookPageWizard } from "@/components/BookPageWizard";
 import { BookingWizard } from "@/components/BookingWizard";
 import { WhatsAppIcon } from "@/components/WhatsAppFloat";
 import { SITE, buildWhatsAppUrl } from "@/data/site";
@@ -25,7 +27,9 @@ export default function BookPage() {
       <Section variant="surface" grid className="py-12 md:py-16">
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           <div className="lg:col-span-8">
-            <BookingWizard />
+            <Suspense fallback={<BookingWizard />}>
+              <BookPageWizard />
+            </Suspense>
           </div>
 
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
