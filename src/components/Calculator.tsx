@@ -140,7 +140,7 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
                 {formatINR(est.estimated25YearSavings)}
               </p>
               <p className="mt-1.5 text-xs text-slate-500">
-                Simple projection over panel life (flat tariff)
+                5-year est.: <strong className="text-navy">{formatINR(est.estimated5YearSavings)}</strong> (flat tariff)
               </p>
             </div>
 
@@ -154,7 +154,7 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
                 {est.annualCo2OffsetTons} tonnes
               </p>
               <p className="mt-1.5 text-xs text-slate-500">
-                Approx. {est.estimatedRoofAreaSqFt} sq ft shade-free roof area
+                ~{formatNumberIN(est.equivalentTreesPerYear)} trees/yr eq. • ~{est.estimatedRoofAreaSqFt} sq ft roof
               </p>
             </div>
           </div>

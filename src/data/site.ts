@@ -224,11 +224,13 @@ export function calculateSolarEstimate(monthlyBill: number) {
     monthlyBill * CALCULATOR_CONFIG.savingsFactor
   );
   const estimatedAnnualSavings = estimatedMonthlySavings * 12;
+  const estimated5YearSavings = estimatedAnnualSavings * 5;
   const estimated25YearSavings =
     estimatedAnnualSavings * CALCULATOR_CONFIG.systemLifetimeYears;
   const annualCo2OffsetKg =
     monthlyGenerationUnits * 12 * CALCULATOR_CONFIG.co2KgPerKwh;
   const annualCo2OffsetTons = Number((annualCo2OffsetKg / 1000).toFixed(1));
+  const equivalentTreesPerYear = Math.max(1, Math.round(annualCo2OffsetKg / 21));
   const estimatedRoofAreaSqFt = Math.round(
     recommendedKw * CALCULATOR_CONFIG.roofAreaSqFtPerKw
   );
@@ -238,8 +240,10 @@ export function calculateSolarEstimate(monthlyBill: number) {
     monthlyGenerationUnits: Math.round(monthlyGenerationUnits),
     estimatedMonthlySavings,
     estimatedAnnualSavings,
+    estimated5YearSavings,
     estimated25YearSavings,
     annualCo2OffsetTons,
+    equivalentTreesPerYear,
     estimatedRoofAreaSqFt,
   };
 }
