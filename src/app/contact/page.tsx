@@ -3,6 +3,7 @@ import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
+import { CopyButton } from "@/components/CopyButton";
 import { WhatsAppIcon } from "@/components/WhatsAppFloat";
 import { SITE, buildWhatsAppUrl } from "@/data/site";
 
@@ -43,7 +44,10 @@ export default function ContactPage() {
                     <p className="text-xs uppercase tracking-wider text-slate-400">
                       Office Address
                     </p>
-                    <p className="mt-0.5 text-slate-100">{SITE.address}</p>
+                    <div className="mt-0.5 flex items-start gap-2">
+                      <p className="text-slate-100">{SITE.address}</p>
+                      <CopyButton value={SITE.address} label="address" />
+                    </div>
                     <a
                       href={SITE.mapLink}
                       target="_blank"
@@ -63,15 +67,17 @@ export default function ContactPage() {
                     <p className="text-xs uppercase tracking-wider text-slate-400">
                       Phone Numbers
                     </p>
-                    <div className="mt-0.5 flex flex-col gap-1">
+                    <div className="mt-0.5 flex flex-col gap-1.5">
                       {SITE.phones.map((p) => (
-                        <a
-                          key={p.href}
-                          href={p.href}
-                          className="font-semibold text-white hover:text-amber transition-colors"
-                        >
-                          {p.display}
-                        </a>
+                        <div key={p.href} className="flex items-center gap-2">
+                          <a
+                            href={p.href}
+                            className="font-semibold text-white hover:text-amber transition-colors"
+                          >
+                            {p.display}
+                          </a>
+                          <CopyButton value={p.display} label="phone number" />
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -85,12 +91,15 @@ export default function ContactPage() {
                     <p className="text-xs uppercase tracking-wider text-slate-400">
                       Email
                     </p>
-                    <a
-                      href={`mailto:${SITE.email}`}
-                      className="mt-0.5 block text-white hover:text-amber break-all"
-                    >
-                      {SITE.email}
-                    </a>
+                    <div className="mt-0.5 flex items-center gap-2">
+                      <a
+                        href={`mailto:${SITE.email}`}
+                        className="text-white hover:text-amber break-all"
+                      >
+                        {SITE.email}
+                      </a>
+                      <CopyButton value={SITE.email} label="email" />
+                    </div>
                   </div>
                 </div>
 
