@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Logo } from "@/components/Logo";
+import { WhatsAppIcon } from "@/components/WhatsAppFloat";
 import {
   type BookingRecord,
   type BookingStatus,
@@ -391,6 +392,7 @@ export function AdminBookingsClient({
                     <th className="px-4 py-3.5">Visit Slot</th>
                     <th className="px-4 py-3.5">Location</th>
                     <th className="px-4 py-3.5">Status</th>
+                    <th className="px-4 py-3.5 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
@@ -458,6 +460,21 @@ export function AdminBookingsClient({
                             </option>
                           ))}
                         </select>
+                      </td>
+                      <td className="px-4 py-4 text-right">
+                        <a
+                          href={`https://wa.me/91${b.mobile}?text=${encodeURIComponent(
+                            `Hello ${b.fullName}, this is Razorblink Technology confirming your free solar site visit (${b.id}) on ${b.preferredDate} (${getSlotLabel(b.timeSlot)}).`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`Message ${b.fullName} on WhatsApp`}
+                          aria-label={`Message ${b.fullName} on WhatsApp`}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-whatsapp/12 border border-whatsapp/30 px-3 py-1.5 text-xs font-semibold text-[#075E54] hover:bg-whatsapp hover:text-white transition-colors"
+                        >
+                          <WhatsAppIcon className="h-3.5 w-3.5" />
+                          WhatsApp
+                        </a>
                       </td>
                     </tr>
                   ))}
