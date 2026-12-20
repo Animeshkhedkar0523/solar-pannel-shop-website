@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 
 interface PageHeroProps {
   badge?: string;
@@ -23,7 +24,9 @@ export function PageHero({
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         {breadcrumbs && breadcrumbs.length > 0 ? (
-          <nav
+          <>
+            <BreadcrumbJsonLd items={breadcrumbs} />
+            <nav
             aria-label="Breadcrumb"
             className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-slate-300"
           >
@@ -46,6 +49,7 @@ export function PageHero({
               </span>
             ))}
           </nav>
+          </>
         ) : null}
 
         {badge ? (
