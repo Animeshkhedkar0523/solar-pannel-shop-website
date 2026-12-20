@@ -6,6 +6,7 @@ import { ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ServiceCard } from "@/components/ServiceCard";
 import { CTAButton } from "@/components/CTAButton";
 import {
   Accordion,
@@ -50,6 +51,11 @@ export default async function ServiceDetailPage({
   if (!service) {
     notFound();
   }
+
+  const relatedServices = SERVICES.filter((s) => s.slug !== service.slug).slice(
+    0,
+    3
+  );
 
   return (
     <>
@@ -227,6 +233,20 @@ export default async function ServiceDetailPage({
               Book {service.shortTitle} Visit
             </CTAButton>
           </div>
+        </div>
+      </Section>
+
+      {/* Related Services */}
+      <Section variant="surface" grid>
+        <SectionHeading
+          eyebrow="Explore More"
+          title="Other Solar Solutions We Offer"
+          description="Compare complementary rooftop options available across Lucknow."
+        />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedServices.map((rel) => (
+            <ServiceCard key={rel.slug} service={rel} />
+          ))}
         </div>
       </Section>
     </>
