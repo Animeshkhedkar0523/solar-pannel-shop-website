@@ -3,6 +3,7 @@ import { DM_Sans, Sora } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Providers } from "@/components/Providers";
 import { SITE } from "@/data/site";
@@ -96,6 +97,7 @@ export default function RootLayout({
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <ScrollToTop />
           <WhatsAppFloat />
           <MobileBottomBar />
         </Providers>
