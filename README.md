@@ -60,18 +60,26 @@ Every editable detail lives in **one file**:
 
 ## 5. Booking System & Admin Dashboard
 
-- **Customer flow:** `/book` (also opens as a modal from any "Book Free Site Visit" button).
+- **Customer flow:** `/book` (also opens as a modal from any "Book Free Site Visit" button, and supports pre-selecting a service via query param like `/book?service=hybrid`).
   - 5 steps: Service → Property Details → Date & Time (next 30 days, Sundays disabled, booked slots disabled) → Contact (10-digit Indian phone validation) → Review & Confirm.
   - Generates booking reference IDs (`RB-2026-0001`), `.ics` calendar download, and a pre-filled WhatsApp confirmation link (`https://wa.me/919454600973?text=...`).
 - **Admin view:** `/admin/bookings` (`noindex`)
   - Protected via server-verified HttpOnly session cookie against `ADMIN_PASSWORD`.
-  - Filter by status, date, or search query; change status (`pending`, `confirmed`, `completed`, `cancelled`); export filtered bookings to CSV.
+  - Filter by status, date, or search query; change status (`pending`, `confirmed`, `completed`, `cancelled`); one-click WhatsApp customer confirmation; export filtered bookings to CSV.
 
 ---
 
-## 6. Deploying to Vercel
+## 6. SEO, Performance & Security
 
-1. Push this repository to GitHub / GitLab / Bitbucket.
+- Structured JSON-LD markup: `LocalBusiness`, `BreadcrumbList` across subpages, and `FAQPage` on `/faq`.
+- Dynamic `sitemap.xml`, `robots.txt`, generated app icon, and Open Graph preview image.
+- `vercel.json` configures baseline security headers (`nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`) and long-lived immutable caching for `/images/*`.
+
+---
+
+## 7. Deploying to Vercel
+
+1. Repository: `https://github.com/Animeshkhedkar0523/solar-pannel-shop-website`
 2. Import the project in [Vercel](https://vercel.com/new).
 3. Add the environment variables from `.env.example` (set a strong `ADMIN_PASSWORD` and your real `NEXT_PUBLIC_SITE_URL`).
 4. Click **Deploy**.
