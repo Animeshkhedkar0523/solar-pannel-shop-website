@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { FaqBrowser } from "@/components/FaqBrowser";
 import { CTAButton } from "@/components/CTAButton";
+import { FAQS } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Solar FAQs — Rooftop Solar Questions Answered",
@@ -11,8 +12,25 @@ export const metadata: Metadata = {
 };
 
 export default function FaqPage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <PageHero
         badge="Knowledge Base"
         title="Frequently Asked Questions"
