@@ -5,15 +5,21 @@ import Link from "next/link";
 import { Leaf, Sun, TrendingUp, Zap, ArrowRight, Info } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { CTAButton } from "@/components/CTAButton";
+import { CountUp } from "@/components/CountUp";
 import { CALCULATOR_CONFIG, calculateSolarEstimate } from "@/data/site";
 import { cn, formatINR, formatNumberIN } from "@/lib/utils";
 
 interface CalculatorProps {
   mode?: "teaser" | "full";
+  theme?: "light" | "dark";
   className?: string;
 }
 
-export function Calculator({ mode = "teaser", className }: CalculatorProps) {
+export function Calculator({
+  mode = "teaser",
+  theme = "light",
+  className,
+}: CalculatorProps) {
   const [monthlyBill, setMonthlyBill] = React.useState<number>(
     CALCULATOR_CONFIG.defaultBill
   );
@@ -23,10 +29,15 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
     [monthlyBill]
   );
 
+  const isDark = theme === "dark";
+
   return (
     <div
       className={cn(
-        "rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-xl shadow-navy/5",
+        "rounded-3xl p-6 sm:p-8 lg:p-10",
+        isDark
+          ? "rb-glass text-white"
+          : "border border-slate-200/90 bg-white shadow-xl shadow-navy/5",
         className
       )}
     >
@@ -34,25 +45,59 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
         {/* Left: Slider input */}
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-energy/12 px-3 py-1 text-xs font-semibold text-green-700 border border-energy/25">
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border",
+                isDark
+                  ? "bg-energy/15 text-energy border-energy/35"
+                  : "bg-energy/12 text-green-700 border-energy/25"
+              )}
+            >
               <Sun className="h-3.5 w-3.5" />
               Estimate Calculator
             </span>
-            <h3 className="mt-3 font-heading text-2xl sm:text-3xl font-bold text-navy">
+            <h3
+              className={cn(
+                "mt-3 font-heading text-2xl sm:text-3xl font-bold",
+                isDark ? "text-white" : "text-navy"
+              )}
+            >
               What&apos;s your average monthly electricity bill?
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p
+              className={cn(
+                "mt-2 text-sm",
+                isDark ? "text-slate-300" : "text-slate-600"
+              )}
+            >
               Slide to estimate recommended rooftop capacity, monthly savings, and
               25-year impact.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-surface p-5 space-y-5">
+          <div
+            className={cn(
+              "rounded-2xl border p-5 space-y-5",
+              isDark
+                ? "border-white/15 bg-white/8"
+                : "border-slate-200 bg-surface"
+            )}
+          >
             <div className="flex items-baseline justify-between gap-4">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <span
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-wider",
+                  isDark ? "text-slate-300" : "text-slate-500"
+                )}
+              >
                 Monthly Bill
               </span>
-              <span className="font-heading text-3xl sm:text-4xl font-extrabold text-navy tabular-nums">
+              <span
+                className={cn(
+                  "font-heading text-3xl sm:text-4xl font-extrabold tabular-nums",
+                  isDark ? "rb-gradient-text" : "text-navy"
+                )}
+              >
                 {formatINR(monthlyBill)}
               </span>
             </div>
@@ -62,11 +107,18 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
               min={CALCULATOR_CONFIG.minBill}
               max={CALCULATOR_CONFIG.maxBill}
               step={CALCULATOR_CONFIG.step}
-              onValueChange={(val) => setMonthlyBill(val[0] ?? CALCULATOR_CONFIG.defaultBill)}
+              onValueChange={(val) =>
+                setMonthlyBill(val[0] ?? CALCULATOR_CONFIG.defaultBill)
+              }
               aria-label="Average monthly electricity bill in INR"
             />
 
-            <div className="flex justify-between text-xs font-medium text-slate-500">
+            <div
+              className={cn(
+                "flex justify-between text-xs font-medium",
+                isDark ? "text-slate-300" : "text-slate-500"
+              )}
+            >
               <span>{formatINR(CALCULATOR_CONFIG.minBill)}</span>
               <span>₹25,000</span>
               <span>{formatINR(CALCULATOR_CONFIG.maxBill)}</span>
@@ -80,9 +132,11 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
                   type="button"
                   onClick={() => setMonthlyBill(preset)}
                   className={cn(
-                    "rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer",
+                    "rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer",
                     monthlyBill === preset
-                      ? "bg-navy text-white"
+                      ? "amber-gradient text-navy shadow-sm"
+                      : isDark
+                      ? "bg-white/10 text-slate-200 border border-white/15 hover:border-amber"
                       : "bg-white text-slate-600 border border-slate-200 hover:border-amber"
                   )}
                 >
@@ -92,24 +146,38 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
             </div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-amber/10 border border-amber/25 p-3 text-xs text-slate-700">
-            <Info className="h-4 w-4 shrink-0 text-orange mt-0.5" />
+          <div
+            className={cn(
+              "flex items-start gap-2 rounded-xl border p-3 text-xs",
+              isDark
+                ? "bg-amber/12 border-amber/30 text-slate-200"
+                : "bg-amber/10 border-amber/25 text-slate-700"
+            )}
+          >
+            <Info className="h-4 w-4 shrink-0 text-amber mt-0.5" />
             <p>{CALCULATOR_CONFIG.disclaimer}</p>
           </div>
         </div>
 
-        {/* Right: Results */}
+        {/* Right: Results with live CountUp */}
         <div className="lg:col-span-7 space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             {/* Recommended System Size */}
-            <div className="rounded-2xl bg-navy p-5 text-white relative overflow-hidden">
-              <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-amber/15 blur-2xl" />
+            <div
+              className={cn(
+                "rounded-2xl p-5 relative overflow-hidden",
+                isDark
+                  ? "bg-white/8 border border-amber/35"
+                  : "bg-navy text-white"
+              )}
+            >
+              <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-amber/20 blur-2xl" />
               <div className="flex items-center justify-between text-slate-300 text-xs font-semibold uppercase tracking-wider">
                 <span>Est. System Size</span>
                 <Zap className="h-4 w-4 text-amber" />
               </div>
               <p className="mt-3 font-heading text-3xl sm:text-4xl font-extrabold text-amber tabular-nums">
-                {est.recommendedKw} kW
+                <CountUp end={est.recommendedKw} decimals={1} suffix=" kW" />
               </p>
               <p className="mt-1.5 text-xs text-slate-300">
                 ~{formatNumberIN(est.monthlyGenerationUnits)} units/month generated
@@ -117,44 +185,119 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
             </div>
 
             {/* Monthly Savings */}
-            <div className="rounded-2xl border border-energy/30 bg-energy/8 p-5">
-              <div className="flex items-center justify-between text-green-800 text-xs font-semibold uppercase tracking-wider">
+            <div
+              className={cn(
+                "rounded-2xl border p-5",
+                isDark
+                  ? "border-energy/40 bg-energy/12"
+                  : "border-energy/30 bg-energy/8"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex items-center justify-between text-xs font-semibold uppercase tracking-wider",
+                  isDark ? "text-emerald-200" : "text-green-800"
+                )}
+              >
                 <span>Est. Monthly Savings</span>
                 <TrendingUp className="h-4 w-4 text-energy" />
               </div>
-              <p className="mt-3 font-heading text-3xl sm:text-4xl font-extrabold text-green-700 tabular-nums">
-                {formatINR(est.estimatedMonthlySavings)}
+              <p
+                className={cn(
+                  "mt-3 font-heading text-3xl sm:text-4xl font-extrabold tabular-nums",
+                  isDark ? "text-energy" : "text-green-700"
+                )}
+              >
+                <CountUp end={est.estimatedMonthlySavings} prefix="₹" />
               </p>
-              <p className="mt-1.5 text-xs text-green-800/80">
+              <p
+                className={cn(
+                  "mt-1.5 text-xs",
+                  isDark ? "text-emerald-100/80" : "text-green-800/80"
+                )}
+              >
                 ~{formatINR(est.estimatedAnnualSavings)} saved per year
               </p>
             </div>
 
             {/* 25-Year Savings */}
-            <div className="rounded-2xl border border-slate-200 bg-surface p-5">
-              <div className="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+            <div
+              className={cn(
+                "rounded-2xl border p-5",
+                isDark
+                  ? "border-white/15 bg-white/8"
+                  : "border-slate-200 bg-surface"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex items-center justify-between text-xs font-semibold uppercase tracking-wider",
+                  isDark ? "text-slate-300" : "text-slate-500"
+                )}
+              >
                 <span>25-Year Est. Savings</span>
-                <Sun className="h-4 w-4 text-orange" />
+                <Sun className="h-4 w-4 text-amber" />
               </div>
-              <p className="mt-3 font-heading text-2xl sm:text-3xl font-extrabold text-navy tabular-nums">
-                {formatINR(est.estimated25YearSavings)}
+              <p
+                className={cn(
+                  "mt-3 font-heading text-2xl sm:text-3xl font-extrabold tabular-nums",
+                  isDark ? "text-white" : "text-navy"
+                )}
+              >
+                <CountUp end={est.estimated25YearSavings} prefix="₹" />
               </p>
-              <p className="mt-1.5 text-xs text-slate-500">
-                5-year est.: <strong className="text-navy">{formatINR(est.estimated5YearSavings)}</strong> (flat tariff)
+              <p
+                className={cn(
+                  "mt-1.5 text-xs",
+                  isDark ? "text-slate-300" : "text-slate-500"
+                )}
+              >
+                5-year est.:{" "}
+                <strong className={isDark ? "text-amber" : "text-navy"}>
+                  {formatINR(est.estimated5YearSavings)}
+                </strong>{" "}
+                (flat tariff)
               </p>
             </div>
 
             {/* CO2 Offset */}
-            <div className="rounded-2xl border border-slate-200 bg-surface p-5">
-              <div className="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+            <div
+              className={cn(
+                "rounded-2xl border p-5",
+                isDark
+                  ? "border-white/15 bg-white/8"
+                  : "border-slate-200 bg-surface"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex items-center justify-between text-xs font-semibold uppercase tracking-wider",
+                  isDark ? "text-slate-300" : "text-slate-500"
+                )}
+              >
                 <span>Annual CO₂ Offset</span>
                 <Leaf className="h-4 w-4 text-energy" />
               </div>
-              <p className="mt-3 font-heading text-2xl sm:text-3xl font-extrabold text-navy tabular-nums">
-                {est.annualCo2OffsetTons} tonnes
+              <p
+                className={cn(
+                  "mt-3 font-heading text-2xl sm:text-3xl font-extrabold tabular-nums",
+                  isDark ? "text-white" : "text-navy"
+                )}
+              >
+                <CountUp
+                  end={est.annualCo2OffsetTons}
+                  decimals={1}
+                  suffix=" tonnes"
+                />
               </p>
-              <p className="mt-1.5 text-xs text-slate-500">
-                ~{formatNumberIN(est.equivalentTreesPerYear)} trees/yr eq. • ~{est.estimatedRoofAreaSqFt} sq ft roof
+              <p
+                className={cn(
+                  "mt-1.5 text-xs",
+                  isDark ? "text-slate-300" : "text-slate-500"
+                )}
+              >
+                ~{formatNumberIN(est.equivalentTreesPerYear)} trees/yr eq. • ~
+                {est.estimatedRoofAreaSqFt} sq ft roof
               </p>
             </div>
           </div>
@@ -166,7 +309,8 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
                   PM Surya Ghar Subsidy (Residential On-Grid)
                 </p>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Subsidy amounts are placeholders — verify current rates with our team during your site visit.
+                  Subsidy amounts are placeholders — verify current rates with our
+                  team during your site visit.
                 </p>
               </div>
               <span className="shrink-0 rounded-full bg-white border border-amber/40 px-3 py-1.5 text-xs font-bold text-orange">
@@ -176,13 +320,23 @@ export function Calculator({ mode = "teaser", className }: CalculatorProps) {
           ) : null}
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <CTAButton openBooking showCalendar size="lg">
+            <CTAButton
+              openBooking
+              showCalendar
+              size="lg"
+              className="rounded-full amber-glow"
+            >
               Get Exact Site Quote
             </CTAButton>
             {mode === "teaser" ? (
               <Link
                 href="/subsidy"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-navy hover:text-orange transition-colors"
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold transition-colors rb-link-underline",
+                  isDark
+                    ? "text-slate-200 hover:text-amber"
+                    : "text-navy hover:text-orange"
+                )}
               >
                 Explore subsidy & full calculator
                 <ArrowRight className="h-4 w-4" />

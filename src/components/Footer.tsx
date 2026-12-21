@@ -20,7 +20,10 @@ export function Footer() {
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <footer className="relative bg-navy text-slate-300 solar-grid-dark border-t border-white/10 pb-20 md:pb-0">
+    <footer className="relative bg-navy text-slate-300 solar-grid-dark pb-20 md:pb-0 overflow-hidden">
+      {/* Amber -> Orange gradient top border */}
+      <div aria-hidden="true" className="h-1 w-full amber-gradient" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-28 top-10 h-64 w-64 rounded-full bg-amber/10 blur-[100px]" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand Column */}

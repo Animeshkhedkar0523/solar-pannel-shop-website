@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/Reveal";
 import { PROJECTS, type ProjectItem } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -69,63 +70,65 @@ export function Gallery({
         )}
       >
         {items.map((project, idx) => (
-          <button
+          <Reveal
             key={project.id}
-            type="button"
-            onClick={() => setSelected(project)}
-            className={cn(
-              "group relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer",
-              masonry && "break-inside-avoid"
-            )}
+            delay={(idx % 3) * 90}
+            className={cn(masonry && "break-inside-avoid")}
           >
-            <div
-              className={cn(
-                "relative w-full overflow-hidden bg-slate-100",
-                masonry
-                  ? idx % 3 === 0
-                    ? "aspect-[4/5]"
-                    : idx % 2 === 0
-                    ? "aspect-[4/3]"
-                    : "aspect-square"
-                  : "aspect-[4/3]"
-              )}
+            <button
+              type="button"
+              onClick={() => setSelected(project)}
+              className="group relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm rb-card cursor-pointer"
             >
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/15 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div
+                className={cn(
+                  "relative w-full overflow-hidden bg-slate-100",
+                  masonry
+                    ? idx % 3 === 0
+                      ? "aspect-[4/5]"
+                      : idx % 2 === 0
+                      ? "aspect-[4/3]"
+                      : "aspect-square"
+                    : "aspect-[4/3]"
+                )}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/92 via-navy/25 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
 
-              <div className="absolute top-3 left-3 flex items-center gap-2">
-                <Badge variant="dark" className="text-[11px]">
-                  {project.category}
-                </Badge>
-              </div>
+                <div className="absolute top-3 left-3 flex items-center gap-2">
+                  <Badge variant="dark" className="text-[11px]">
+                    {project.category}
+                  </Badge>
+                </div>
 
-              <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 className="h-4 w-4" />
-              </div>
+                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <Maximize2 className="h-4 w-4" />
+                </div>
 
-              <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                <h3 className="font-heading text-base font-bold leading-snug">
-                  {project.title}
-                </h3>
-                <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-slate-200">
-                  <span className="inline-flex items-center gap-1">
-                    <Zap className="h-3.5 w-3.5 text-amber" />
-                    {project.capacity}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-amber" />
-                    {project.location}
-                  </span>
+                <div className="absolute bottom-0 left-0 right-0 p-4 text-white translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                  <h3 className="font-heading text-base font-bold leading-snug">
+                    {project.title}
+                  </h3>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-slate-200">
+                    <span className="inline-flex items-center gap-1">
+                      <Zap className="h-3.5 w-3.5 text-amber" />
+                      {project.capacity}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5 text-amber" />
+                      {project.location}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </button>
+            </button>
+          </Reveal>
         ))}
       </div>
 

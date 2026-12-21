@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
+  highlight?: string;
   description?: string;
   align?: "left" | "center";
   theme?: "light" | "dark";
@@ -13,11 +14,24 @@ interface SectionHeadingProps {
 export function SectionHeading({
   eyebrow,
   title,
+  highlight,
   description,
   align = "center",
   theme = "light",
   className,
 }: SectionHeadingProps) {
+  let titleContent: React.ReactNode = title;
+  if (highlight && title.includes(highlight)) {
+    const idx = title.indexOf(highlight);
+    titleContent = (
+      <>
+        {title.slice(0, idx)}
+        <span className="rb-gradient-text">{highlight}</span>
+        {title.slice(idx + highlight.length)}
+      </>
+    );
+  }
+
   return (
     <div
       className={cn(
@@ -41,12 +55,19 @@ export function SectionHeading({
       ) : null}
       <h2
         className={cn(
-          "font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15]",
+          "font-heading text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold tracking-tight leading-[1.13]",
           theme === "dark" ? "text-white" : "text-navy"
         )}
       >
-        {title}
+        {titleContent}
       </h2>
+      <div
+        aria-hidden="true"
+        className={cn(
+          "mt-4 h-1 w-16 rounded-full amber-gradient",
+          align === "center" && "mx-auto"
+        )}
+      />
       {description ? (
         <p
           className={cn(

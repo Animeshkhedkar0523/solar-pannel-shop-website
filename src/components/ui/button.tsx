@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "amber-gradient text-navy shadow-md hover:shadow-lg hover:brightness-105 active:scale-[0.98]",
+          "amber-gradient text-navy shadow-md hover:shadow-lg hover:brightness-105 hover:scale-[1.015] active:scale-[0.98] rb-btn-shine",
         navy: "bg-navy text-white hover:bg-navy-soft shadow-sm active:scale-[0.98]",
         outline:
           "border border-slate-200 bg-white text-slate-900 hover:bg-slate-50 hover:border-slate-300",
