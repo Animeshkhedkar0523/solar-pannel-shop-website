@@ -63,18 +63,18 @@ export function HomeHero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center rb-kenburns opacity-80"
+          className="object-cover object-center rb-kenburns opacity-95"
         />
       </div>
 
       {/* Layered readability overlays */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] bg-gradient-to-r from-navy via-navy/85 to-navy/35"
+        className="absolute inset-0 z-[1] bg-gradient-to-r from-navy/92 via-navy/68 to-navy/20"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] bg-gradient-to-t from-navy via-transparent to-navy/55"
+        className="absolute inset-0 z-[1] bg-gradient-to-t from-navy/90 via-transparent to-navy/38"
       />
       <div aria-hidden="true" className="absolute inset-0 z-[2] rb-grid opacity-70" />
 
