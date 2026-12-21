@@ -3,8 +3,9 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
+import { CTABand } from "@/components/CTABand";
 import { CTAButton } from "@/components/CTAButton";
-import { SERVICES } from "@/data/site";
+import { CTA_IMAGES, PAGE_IMAGES, SERVICES } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Solar Services in Lucknow — Residential, Commercial, On-Grid, Off-Grid & Hybrid",
@@ -19,6 +20,7 @@ export default function ServicesPage() {
         badge="Our Solar Services"
         title="Tailored Rooftop Solar Engineering for Every Need"
         description="From compact residential grid-tied rooftops to high-capacity commercial arrays, battery backup systems, and AMC care across Lucknow."
+        image={PAGE_IMAGES.services}
         breadcrumbs={[{ label: "Services" }]}
       />
 
@@ -75,6 +77,8 @@ export default function ServicesPage() {
           </CTAButton>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.services} />
     </>
   );
 }

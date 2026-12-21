@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
-import { SITE } from "@/data/site";
+import { CTABand } from "@/components/CTABand";
+import { CTA_IMAGES, PAGE_IMAGES, SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -15,6 +16,8 @@ export default function PrivacyPolicyPage() {
         badge="Legal"
         title="Privacy Policy"
         description={`How ${SITE.name} handles your contact and site-visit booking details.`}
+        image={PAGE_IMAGES.privacy}
+        extraDark
         breadcrumbs={[{ label: "Privacy Policy" }]}
       />
       <Section variant="light">
@@ -52,6 +55,8 @@ export default function PrivacyPolicyPage() {
           </section>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.privacy} />
     </>
   );
 }

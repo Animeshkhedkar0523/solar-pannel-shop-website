@@ -5,8 +5,9 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { BookPageWizard } from "@/components/BookPageWizard";
 import { BookingWizard } from "@/components/BookingWizard";
+import { CTABand } from "@/components/CTABand";
 import { WhatsAppIcon } from "@/components/WhatsAppFloat";
-import { SITE, buildWhatsAppUrl } from "@/data/site";
+import { CTA_IMAGES, PAGE_IMAGES, SITE, buildWhatsAppUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Book a Free Solar Site Visit in Lucknow",
@@ -21,6 +22,7 @@ export default function BookPage() {
         badge="Free Site Visit"
         title="Book Your Solar Roof Assessment"
         description="Takes under 60 seconds. Choose a date and time slot that works for you — our Lucknow team will inspect your roof, review bills, and share a custom quote."
+        image={PAGE_IMAGES.book}
         breadcrumbs={[{ label: "Book Site Visit" }]}
       />
 
@@ -88,6 +90,8 @@ export default function BookPage() {
           </aside>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.book} />
     </>
   );
 }

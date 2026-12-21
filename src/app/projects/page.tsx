@@ -3,8 +3,9 @@ import { Instagram } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Gallery } from "@/components/Gallery";
+import { CTABand } from "@/components/CTABand";
 import { CTAButton } from "@/components/CTAButton";
-import { SITE } from "@/data/site";
+import { CTA_IMAGES, PAGE_IMAGES, SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Solar Projects Gallery — Lucknow Installations",
@@ -19,6 +20,7 @@ export default function ProjectsPage() {
         badge="Our Portfolio"
         title="Rooftop Solar Projects & Gallery"
         description="Filter by Residential, Commercial, or Off-Grid installations. All project captions currently use placeholders ready to be swapped with client photos."
+        image={PAGE_IMAGES.projects}
         breadcrumbs={[{ label: "Projects" }]}
       />
 
@@ -50,6 +52,8 @@ export default function ProjectsPage() {
           </div>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.projects} />
     </>
   );
 }

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { FaqBrowser } from "@/components/FaqBrowser";
+import { CTABand } from "@/components/CTABand";
 import { CTAButton } from "@/components/CTAButton";
-import { FAQS } from "@/data/site";
+import { CTA_IMAGES, FAQS, PAGE_IMAGES } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Solar FAQs — Rooftop Solar Questions Answered",
@@ -35,6 +36,7 @@ export default function FaqPage() {
         badge="Knowledge Base"
         title="Frequently Asked Questions"
         description="Everything Lucknow homeowners and businesses commonly ask before going solar."
+        image={PAGE_IMAGES.faq}
         breadcrumbs={[{ label: "FAQs" }]}
       />
       <Section variant="surface" grid>
@@ -48,6 +50,8 @@ export default function FaqPage() {
           </CTAButton>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.faq} />
     </>
   );
 }

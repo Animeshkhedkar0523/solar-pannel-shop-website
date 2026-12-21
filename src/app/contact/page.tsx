@@ -4,8 +4,9 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
+import { CTABand } from "@/components/CTABand";
 import { WhatsAppIcon } from "@/components/WhatsAppFloat";
-import { SITE, buildWhatsAppUrl } from "@/data/site";
+import { CTA_IMAGES, PAGE_IMAGES, SITE, buildWhatsAppUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact Us — Gomti Nagar, Lucknow Office",
@@ -20,6 +21,7 @@ export default function ContactPage() {
         badge="Get In Touch"
         title="Contact Our Lucknow Solar Team"
         description="Call, WhatsApp, email, or visit our office in Gomti Nagar for honest solar advice and free site assessments."
+        image={PAGE_IMAGES.contact}
         breadcrumbs={[{ label: "Contact" }]}
       />
 
@@ -146,6 +148,8 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.contact} />
     </>
   );
 }

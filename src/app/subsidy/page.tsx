@@ -4,8 +4,9 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Calculator } from "@/components/Calculator";
+import { CTABand } from "@/components/CTABand";
 import { CTAButton } from "@/components/CTAButton";
-import { SUBSIDY_DATA } from "@/data/site";
+import { CTA_IMAGES, PAGE_IMAGES, SUBSIDY_DATA } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function SubsidyPage() {
         badge="Government Scheme & Savings"
         title="PM Surya Ghar Muft Bijli Yojana Guide"
         description="We help eligible Lucknow homeowners navigate subsidy registration, required paperwork, and net metering smoothly."
+        image={PAGE_IMAGES.subsidy}
         breadcrumbs={[{ label: "Subsidy & Savings" }]}
       />
 
@@ -165,6 +167,8 @@ export default function SubsidyPage() {
           ))}
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.subsidy} defaultService="on-grid" />
     </>
   );
 }

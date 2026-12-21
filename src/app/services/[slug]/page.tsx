@@ -7,6 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
+import { CTABand } from "@/components/CTABand";
 import { CTAButton } from "@/components/CTAButton";
 import {
   Accordion,
@@ -16,6 +17,8 @@ import {
 } from "@/components/ui/accordion";
 import { WhatsAppIcon } from "@/components/WhatsAppFloat";
 import {
+  CTA_IMAGES,
+  PAGE_IMAGES,
   SERVICES,
   SERVICES_BY_SLUG,
   type ServiceSlug,
@@ -63,6 +66,7 @@ export default async function ServiceDetailPage({
         badge={service.heroBadge}
         title={service.title}
         description={service.tagline}
+        image={PAGE_IMAGES[service.slug]}
         breadcrumbs={[
           { label: "Services", href: "/services" },
           { label: service.shortTitle },
@@ -249,6 +253,8 @@ export default async function ServiceDetailPage({
           ))}
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES[service.slug]} defaultService={service.slug} />
     </>
   );
 }

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { ProductsCatalog } from "@/components/ProductsCatalog";
+import { CTABand } from "@/components/CTABand";
 import { CTAButton } from "@/components/CTAButton";
+import { CTA_IMAGES, PAGE_IMAGES } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Solar Products — SolaX Inverters, Panels & Battery Storage",
@@ -17,6 +19,7 @@ export default function ProductsPage() {
         badge="Hardware Showcase"
         title="Solar Panels, SolaX Inverters & Battery Storage"
         description="Placeholder specifications are marked clearly — tap Enquire on WhatsApp on any product card to get current availability and datasheets."
+        image={PAGE_IMAGES.products}
         breadcrumbs={[{ label: "Products" }]}
       />
 
@@ -35,6 +38,8 @@ export default function ProductsPage() {
           </CTAButton>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.products} />
     </>
   );
 }

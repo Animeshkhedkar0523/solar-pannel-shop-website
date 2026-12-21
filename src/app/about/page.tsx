@@ -4,8 +4,9 @@ import { Award, CheckCircle2, Compass, ShieldCheck, Target, Users } from "lucide
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CTABand } from "@/components/CTABand";
 import { CTAButton } from "@/components/CTAButton";
-import { ABOUT_DATA, IMAGES, SITE } from "@/data/site";
+import { ABOUT_DATA, CTA_IMAGES, IMAGES, PAGE_IMAGES, SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Us — Solar EPC Company in Lucknow",
@@ -20,6 +21,7 @@ export default function AboutPage() {
         badge="About Razorblink Technology"
         title="Engineering Sustainable Energy Independence in Lucknow"
         description={SITE.tagline}
+        image={PAGE_IMAGES.about}
         breadcrumbs={[{ label: "About" }]}
       />
 
@@ -192,6 +194,8 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.about} />
     </>
   );
 }

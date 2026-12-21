@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
-import { SITE } from "@/data/site";
+import { CTABand } from "@/components/CTABand";
+import { CTA_IMAGES, PAGE_IMAGES, SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -15,6 +16,8 @@ export default function TermsPage() {
         badge="Legal"
         title="Terms & Conditions"
         description={`General terms governing use of the ${SITE.name} website and demo booking tools.`}
+        image={PAGE_IMAGES.terms}
+        extraDark
         breadcrumbs={[{ label: "Terms & Conditions" }]}
       />
       <Section variant="light">
@@ -48,6 +51,8 @@ export default function TermsPage() {
           </section>
         </div>
       </Section>
+
+      <CTABand image={CTA_IMAGES.terms} />
     </>
   );
 }
