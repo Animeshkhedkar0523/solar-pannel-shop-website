@@ -184,7 +184,7 @@ export function HomeHero() {
                       Razorblink Snapshot
                     </p>
                     <p className="text-[11px] text-slate-300">
-                      Placeholder metrics — update in site.ts
+                      Demo metrics — replace with real figures
                     </p>
                   </div>
                 </div>
@@ -224,7 +224,7 @@ export function HomeHero() {
             {/* Desktop-only floating subsidy glass card */}
             <Link
               href="/subsidy"
-              className="hidden lg:flex items-center justify-between gap-4 rounded-2xl rb-glass px-5 py-3.5 mt-4 lg:mt-0 lg:absolute lg:-bottom-12 lg:-left-10 z-20 max-w-xs hover:border-amber/60 transition-colors rb-float group"
+              className="hidden lg:flex items-center justify-between gap-4 rounded-2xl rb-glass px-5 py-3.5 mt-4 lg:mt-0 lg:absolute lg:-bottom-16 lg:-left-10 z-20 max-w-xs hover:border-amber/60 transition-colors rb-float group"
             >
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-energy/20 text-energy border border-energy/35">

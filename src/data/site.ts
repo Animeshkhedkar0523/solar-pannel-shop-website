@@ -231,40 +231,40 @@ export function buildWhatsAppUrl(message?: string): string {
 }
 
 // ============================================================================
-// PLACEHOLDER STATS (replace displayLabel / numeric values with verified data)
+// DEMO STATS (replace numeric values with verified client figures before launch)
 // ============================================================================
 export const STATS = [
   {
     id: "installations",
-    prefix: "[",
-    value: "XX",
-    suffix: "]+",
+    prefix: "",
+    value: "120",
+    suffix: "+",
     label: "Installations Completed",
-    note: "Replace with verified count",
+    note: "Demo figure — verify with client",
   },
   {
     id: "capacity",
-    prefix: "[",
-    value: "XXX",
-    suffix: "]+ kW",
+    prefix: "",
+    value: "450",
+    suffix: "+ kW",
     label: "Solar Capacity Installed",
-    note: "Replace with verified kW",
+    note: "Demo figure — verify with client",
   },
   {
     id: "customers",
-    prefix: "[",
-    value: "XX",
-    suffix: "]+",
+    prefix: "",
+    value: "100",
+    suffix: "+",
     label: "Happy Lucknow Customers",
-    note: "Replace with verified count",
+    note: "Demo figure — verify with client",
   },
   {
     id: "experience",
-    prefix: "[",
-    value: "X",
-    suffix: "]+ Yrs",
+    prefix: "",
+    value: "5",
+    suffix: "+ Yrs",
     label: "Industry Experience",
-    note: "Replace with verified years",
+    note: "Demo figure — verify with client",
   },
 ] as const;
 
