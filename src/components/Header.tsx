@@ -18,11 +18,10 @@ export function Header() {
   const { openModal } = useBookingModal();
 
   const isAdmin = pathname.startsWith("/admin");
-  const isHome = pathname === "/";
 
   React.useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 36);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -35,20 +34,18 @@ export function Header() {
 
   if (isAdmin) return null;
 
-  const useDarkChrome = isHome && !scrolled;
-
   return (
     <>
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-all duration-300",
-          useDarkChrome
-            ? "bg-navy/35 backdrop-blur-md border-b border-white/10"
-            : "bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm"
+          scrolled
+            ? "bg-navy/92 backdrop-blur-xl border-b border-white/12 shadow-[0_10px_35px_-12px_rgba(0,0,0,0.45)]"
+            : "bg-transparent border-b border-transparent"
         )}
       >
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Logo theme={useDarkChrome ? "dark" : "light"} />
+          <Logo theme="dark" />
 
           {/* Desktop Navigation */}
           <nav
@@ -65,14 +62,10 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
-                    useDarkChrome
-                      ? active
-                        ? "text-amber bg-white/10"
-                        : "text-slate-200 hover:text-white hover:bg-white/10"
-                      : active
-                      ? "text-orange bg-amber/10"
-                      : "text-slate-700 hover:text-navy hover:bg-slate-100"
+                    "rb-link-underline rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "text-amber bg-white/8"
+                      : "text-slate-100/90 hover:text-white"
                   )}
                 >
                   {link.label}
@@ -87,19 +80,14 @@ export function Header() {
               href={SITE.primaryPhone.href}
               aria-label={`Call ${SITE.primaryPhone.display}`}
               title={`Call ${SITE.primaryPhone.display}`}
-              className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-xl border transition-colors",
-                useDarkChrome
-                  ? "border-white/20 text-white hover:bg-white/10"
-                  : "border-slate-200 text-navy hover:bg-slate-100"
-              )}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white backdrop-blur-sm transition-colors hover:bg-white/15 hover:border-amber/60"
             >
               <Phone className="h-4 w-4" />
             </a>
             <Button
               size="sm"
               onClick={() => openModal()}
-              className="h-10 px-4 text-sm font-semibold rounded-xl"
+              className="h-10 px-5 text-sm font-bold rounded-full rb-btn-shine hover:scale-[1.02] amber-glow"
             >
               <CalendarCheck className="h-4 w-4" />
               Book Free Site Visit
@@ -111,12 +99,7 @@ export function Header() {
             <a
               href={SITE.primaryPhone.href}
               aria-label={`Call ${SITE.primaryPhone.display}`}
-              className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-xl border transition-colors",
-                useDarkChrome
-                  ? "border-white/25 text-white bg-white/5"
-                  : "border-slate-200 text-navy bg-white"
-              )}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white bg-navy/40 backdrop-blur-sm transition-colors hover:bg-white/15"
             >
               <Phone className="h-4 w-4" />
             </a>
@@ -124,12 +107,7 @@ export function Header() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer",
-                useDarkChrome
-                  ? "border-white/25 text-white bg-white/5"
-                  : "border-slate-200 text-navy bg-white"
-              )}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white bg-navy/40 backdrop-blur-sm transition-colors hover:bg-white/15 cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>
