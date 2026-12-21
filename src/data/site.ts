@@ -82,6 +82,80 @@ export const IMAGES = {
   maintenance: "/images/maintenance-solar.jpg",
 } as const;
 
+// Centralized hero background image mapping for every page (all live in public/images/)
+export const PAGE_IMAGES = {
+  home: IMAGES.hero,
+  about: IMAGES.team,
+  services: IMAGES.commercial,
+  residential: IMAGES.residential,
+  commercial: IMAGES.commercial,
+  "on-grid": IMAGES.panels,
+  "off-grid": IMAGES.battery,
+  hybrid: IMAGES.inverter,
+  maintenance: IMAGES.maintenance,
+  products: IMAGES.panels,
+  projects: IMAGES.residential,
+  subsidy: IMAGES.hero,
+  book: IMAGES.team,
+  contact: IMAGES.commercial,
+  faq: IMAGES.maintenance,
+  privacy: IMAGES.battery,
+  terms: IMAGES.battery,
+  notFound: IMAGES.hero,
+} as const;
+
+// Distinct background photos for the bottom CTABand on every public page
+export const CTA_IMAGES = {
+  home: IMAGES.commercial,
+  about: IMAGES.residential,
+  services: IMAGES.panels,
+  residential: IMAGES.hero,
+  commercial: IMAGES.team,
+  "on-grid": IMAGES.residential,
+  "off-grid": IMAGES.inverter,
+  hybrid: IMAGES.hero,
+  maintenance: IMAGES.panels,
+  products: IMAGES.commercial,
+  projects: IMAGES.maintenance,
+  subsidy: IMAGES.residential,
+  book: IMAGES.panels,
+  contact: IMAGES.hero,
+  faq: IMAGES.residential,
+  privacy: IMAGES.commercial,
+  terms: IMAGES.panels,
+} as const;
+
+export const HERO_CONTENT = {
+  badge: "Based in Gomti Nagar, Lucknow",
+  headlineLine1: "Lucknow's Trusted",
+  headlineLine2: "Solar Experts",
+  rotatingWords: ["home", "shop", "factory", "school", "farm"],
+  subtextPrefix: "Rooftop solar designed, installed and maintained for your",
+  subtextSuffix: "— with PM Surya Ghar subsidy guidance from start to finish.",
+  primaryCta: "Book a Site Visit",
+  secondaryCta: "Chat on WhatsApp",
+  checklist: [
+    "On-grid, off-grid & hybrid",
+    "Subsidy paperwork help",
+    "After-sales maintenance",
+  ],
+  subsidyFloatTitle: "PM Surya Ghar subsidy",
+  subsidyFloatAction: "Check your eligibility",
+  cleanEnergyPill: "Clean energy, lower bills",
+  whatsappMessage:
+    "Hi Razorblink Technology, I would like to book a free rooftop solar consultation in Lucknow.",
+} as const;
+
+export const CTA_BAND_CONTENT = {
+  heading: "Ready to switch to solar?",
+  subtext:
+    "Book a free rooftop assessment in Lucknow or message our Gomti Nagar team for clear sizing, pricing, and subsidy guidance.",
+  primaryLabel: "Book a Site Visit",
+  secondaryLabel: "Chat on WhatsApp",
+  whatsappMessage:
+    "Hi Razorblink Technology, I'm ready to switch to solar and would like a free site visit in Lucknow.",
+} as const;
+
 export const SITE = {
   name: "Razorblink Technology",
   shortName: "Razorblink",
