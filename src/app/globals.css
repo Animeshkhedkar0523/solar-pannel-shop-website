@@ -14,40 +14,103 @@
   --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sora), "Sora", ui-sans-serif, system-ui, sans-serif;
 
-  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  --animate-pulse-ring: pulse-ring 2.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
   --animate-slow-spin: slow-spin 42s linear infinite;
   --animate-float-gentle: float-gentle 6s ease-in-out infinite;
+  --animate-accordion-down: rb-accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: rb-accordion-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ── Keyframes ── */
 @keyframes pulse-ring {
   0% {
     transform: scale(0.95);
-    opacity: 0.75;
+    opacity: 0.72;
   }
   70%, 100% {
-    transform: scale(1.45);
+    transform: scale(1.55);
     opacity: 0;
   }
 }
 
 @keyframes slow-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rb-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rb-kenburns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.09) translate3d(-1%, -0.8%, 0); }
+}
+
+@keyframes rb-sun-pulse {
   0%, 100% {
-    transform: translateY(0px);
+    transform: scale(1);
+    opacity: 0.85;
   }
   50% {
-    transform: translateY(-8px);
+    transform: scale(1.08);
+    opacity: 1;
   }
 }
 
+@keyframes rb-scroll-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  75% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes rb-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rb-word-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rb-accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes rb-accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+@keyframes rb-live-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+}
+
+/* ── Base ── */
 html {
   scroll-behavior: smooth;
 }
@@ -64,7 +127,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }
 
-/* Solar-cell geometric grid motif */
+/* ── Existing utilities kept for compatibility ── */
 .solar-grid-dark {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
@@ -98,7 +161,176 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .amber-glow {
-  box-shadow: 0 18px 60px -15px rgba(245, 165, 36, 0.35);
+  box-shadow: 0 18px 60px -15px rgba(245, 165, 36, 0.42);
+}
+
+/* ── New Razorblink Animation & Surface System (rb-*) ── */
+.rb-gradient-text {
+  background-image: linear-gradient(110deg, #f5a524 0%, #ffd07b 35%, #ff7a1a 68%, #f5a524 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rb-shimmer 5.5s ease-in-out infinite;
+}
+
+.rb-kenburns {
+  animation: rb-kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.rb-float {
+  animation: float-gentle 6.5s ease-in-out infinite;
+}
+
+.rb-float-delayed {
+  animation: float-gentle 7.5s ease-in-out 1.4s infinite;
+}
+
+.rb-sun {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 214, 128, 0.92) 0%, rgba(245, 165, 36, 0.55) 36%, rgba(255, 122, 26, 0.14) 68%, transparent 100%);
+  filter: blur(6px);
+  animation: rb-sun-pulse 5s ease-in-out infinite;
+}
+
+.rb-rays {
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(245, 165, 36, 0.34) 12deg,
+    transparent 24deg,
+    transparent 52deg,
+    rgba(255, 122, 26, 0.28) 64deg,
+    transparent 76deg,
+    transparent 112deg,
+    rgba(245, 165, 36, 0.32) 124deg,
+    transparent 136deg,
+    transparent 175deg,
+    rgba(255, 122, 26, 0.24) 187deg,
+    transparent 199deg,
+    transparent 235deg,
+    rgba(245, 165, 36, 0.34) 247deg,
+    transparent 259deg,
+    transparent 295deg,
+    rgba(255, 122, 26, 0.26) 307deg,
+    transparent 319deg
+  );
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 12%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 12%, transparent 70%);
+  animation: slow-spin 48s linear infinite;
+}
+
+.rb-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+.rb-glass {
+  background: rgba(11, 20, 38, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+
+.rb-card {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245, 165, 36, 0.7);
+  box-shadow: 0 24px 48px -18px rgba(255, 122, 26, 0.28), 0 10px 24px -12px rgba(11, 20, 38, 0.12);
+}
+
+.rb-btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rb-btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rb-btn-shine:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+.rb-parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Disable background-attachment: fixed on touch/mobile devices to avoid jank */
+@media (hover: none), (max-width: 768px) {
+  .rb-parallax {
+    background-attachment: scroll;
+  }
+}
+
+.rb-link-underline {
+  position: relative;
+}
+
+.rb-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  background-image: linear-gradient(90deg, #f5a524, #ff7a1a);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-link-underline:hover::after,
+.rb-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.rb-enter {
+  opacity: 0;
+  animation: rb-fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.rb-word-in {
+  display: inline-block;
+  animation: rb-word-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rb-scroll-wheel {
+  animation: rb-scroll-wheel 1.8s ease-in-out infinite;
+}
+
+.rb-live-dot {
+  animation: rb-live-dot 2s ease-out infinite;
 }
 
 /* Custom scrollbar polish */
@@ -116,14 +348,21 @@ h1, h2, h3, h4, h5, h6 {
   background: #94a3b8;
 }
 
+/* Strict reduced-motion support */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-pulse-ring,
-  .animate-slow-spin,
-  .animate-float-gentle {
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rb-enter {
+    opacity: 1 !important;
   }
 }
 
